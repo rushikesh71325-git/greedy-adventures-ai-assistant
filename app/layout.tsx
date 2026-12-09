@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { ChatFab } from "@/components/ChatFab";
 import { ChatProvider } from "@/components/ChatProvider";
 import { ChatWidget } from "@/components/ChatWidget";
 import "./globals.css";
@@ -35,6 +36,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         <ChatProvider>
           {children}
+          <ChatFab />
           <ChatWidget />
         </ChatProvider>
       </body>

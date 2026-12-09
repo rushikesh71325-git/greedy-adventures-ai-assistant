@@ -1861,12 +1861,57 @@ a.place:hover .place-img {
   line-height: 1.45;
 }
 
+/* Floating Chat Button */
+.fab {
+  z-index: 45;
+  right: 20px;
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  color: var(--background);
+  height: 40px;
+  font: 600 13.5px / 1 var(--sans);
+  letter-spacing: -0.005em;
+  cursor: pointer;
+  touch-action: manipulation;
+  background: var(--dark);
+  border: 1px solid #ffffff29;
+  border-radius: 999px;
+  align-items: center;
+  gap: 7px;
+  padding: 0 15px 0 12px;
+  transition: transform 0.2s, box-shadow 0.2s, bottom 0.3s;
+  display: inline-flex;
+  position: fixed;
+  box-shadow: 0 10px 24px -10px #00000080;
+}
+
+.fab svg {
+  stroke-width: 1.8px;
+  width: 17px;
+  height: 17px;
+}
+
+.fab:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px -10px #0000008c;
+}
+
 @media (max-width: 600px) {
   .ga-chat-panel {
     right: 8px;
     left: 8px;
-    bottom: 8px;
+    bottom: calc(8px + env(safe-area-inset-bottom));
     width: auto;
     height: min(82svh, 600px);
+    max-height: calc(100svh - 16px - env(safe-area-inset-bottom));
+  }
+
+  .fab {
+    right: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fab {
+    transition: none;
   }
 }
