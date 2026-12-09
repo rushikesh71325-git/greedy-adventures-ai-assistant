@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test:fixed": "node --experimental-strip-types scripts/test-fixed-replies.mjs"
   },
   "dependencies": {
     "@ai-sdk/google": "^4.0.136",
