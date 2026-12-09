@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
+import { useChatDrawer } from "./ChatProvider";
 import { ExternalLink } from "./ExternalLink";
 
 const SITE_URL = "https://greedyadventures.com";
@@ -15,6 +16,7 @@ const NAV_LINKS = [
 
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const { openChat } = useChatDrawer();
   const menuId = useId();
   const menuRef = useRef<HTMLDivElement>(null);
 
@@ -111,7 +113,13 @@ export function Navbar() {
                 </a>
               )
             )}
-            <button type="button" onClick={() => setMenuOpen(false)}>
+            <button
+              type="button"
+              onClick={() => {
+                setMenuOpen(false);
+                openChat();
+              }}
+            >
               Contact us
             </button>
           </div>

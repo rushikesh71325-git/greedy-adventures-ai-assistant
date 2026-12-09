@@ -1,4 +1,7 @@
+"use client";
+
 import Image from "next/image";
+import { useChatDrawer } from "./ChatProvider";
 import { ExternalLink } from "./ExternalLink";
 
 const SITE_URL = "https://greedyadventures.com";
@@ -13,6 +16,8 @@ const FOOTER_DESTINATIONS = [
 ];
 
 export function Footer() {
+  const { openChat } = useChatDrawer();
+
   return (
     <footer className="wrap footer">
       <div className="footer-grid">
@@ -43,7 +48,9 @@ export function Footer() {
         <div>
           <h4>Company</h4>
           <a href="#memories">Memories</a>
-          <button type="button">Contact us</button>
+          <button type="button" onClick={openChat}>
+            Contact us
+          </button>
         </div>
 
         <div>

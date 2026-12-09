@@ -1,0 +1,11 @@
+CREATE TABLE IF NOT EXISTS callbacks (
+  id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  name VARCHAR(120) NOT NULL,
+  phone VARCHAR(30) NOT NULL,
+  note VARCHAR(500),
+  source VARCHAR(40) NOT NULL DEFAULT 'chat_widget',
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_callbacks_created_at
+  ON callbacks (created_at DESC);

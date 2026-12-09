@@ -1,7 +1,12 @@
+"use client";
+
 import Image from "next/image";
 import type { ReactNode } from "react";
+import { useChatDrawer } from "./ChatProvider";
 
 export function FinaleSection({ children }: { children?: ReactNode }) {
+  const { openChat } = useChatDrawer();
+
   return (
     <section className="finale">
       <Image
@@ -22,7 +27,11 @@ export function FinaleSection({ children }: { children?: ReactNode }) {
           The questions first-timers ask most. Anything else, leave <br />
           your number and a real person calls you back.
         </p>
-        <button type="button" className="btn btn-dark btn-wa">
+        <button
+          type="button"
+          className="btn btn-dark btn-wa"
+          onClick={openChat}
+        >
           <span className="roll" data-label="Ask us anything">
             <span className="roll-text">Ask us anything</span>
           </span>
