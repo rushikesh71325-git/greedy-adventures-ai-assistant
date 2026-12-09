@@ -146,6 +146,24 @@ export async function POST(request: Request) {
             return { media };
           },
         }),
+        proposeBooking: tool({
+          description:
+            "Show a booking request card for a valid packageId from packages.json. Nothing is saved until the visitor clicks Confirm.",
+          inputSchema: z.object({
+            packageId: z
+              .string()
+              .min(1)
+              .describe("Valid package slug from packages.json"),
+          }),
+          execute: async ({ packageId }) => {
+            const { packages } = getPackagesByIds([packageId]);
+            const pkg = packages[0];
+            if (!pkg) {
+              return { error: `Unknown package id: ${packageId}` };
+            }
+            return { package: pkg };
+          },
+        }),
         requestCallback: tool({
           description:
             "Show a callback request card in the chat so the user can leave their name and phone number for a real person to call them back.",
@@ -176,7 +194,10 @@ export async function POST(request: Request) {
       );
     }
 
-    console.error("Chat API error:", error);
+    console.error(
+      "Chat API error:",
+      error instanceof Error ? error.message : "Unknown error"
+    );
     return Response.json(
       {
         error:

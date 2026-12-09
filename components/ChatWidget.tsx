@@ -5,6 +5,7 @@ import { DefaultChatTransport } from "ai";
 import { type FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import type { ChatMediaItem, PackageItem } from "@/lib/packages";
 import {
+  BookingCard,
   ChatMediaCard,
   ChatPackagesCard,
   ComparePackagesCard,
@@ -149,6 +150,7 @@ function getFriendlyErrorMessage(error: Error | undefined): string | null {
 
 export function ChatWidget() {
   const { isOpen, closeChat } = useChatDrawer();
+  const [sessionId] = useState(() => crypto.randomUUID());
   const [input, setInput] = useState("");
   const [showManualCallback, setShowManualCallback] = useState(false);
   const listRef = useRef<HTMLDivElement>(null);
@@ -291,6 +293,21 @@ export function ChatWidget() {
                 };
                 if (output?.error || !output?.media) return null;
                 return <ChatMediaCard key={index} media={output.media} />;
+              }
+              if (part.type === "tool-proposeBooking") {
+                if (part.state !== "output-available") return null;
+                const output = part.output as {
+                  package?: PackageItem;
+                  error?: string;
+                };
+                if (output?.error || !output?.package) return null;
+                return (
+                  <BookingCard
+                    key={index}
+                    pkg={output.package}
+                    sessionId={sessionId}
+                  />
+                );
               }
               if (part.type === "tool-requestCallback") {
                 const toolInput = (part.input ?? {}) as { reason?: string };

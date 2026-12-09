@@ -2142,3 +2142,55 @@ a.place:hover .place-img {
   color: var(--ga-muted);
   line-height: 1.4;
 }
+
+/* Booking Card */
+.ga-book-summary {
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.ga-book-sum-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.ga-book-dur {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ga-muted);
+}
+
+.ga-book-summary > strong {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.ga-book-confirm-list {
+  margin: 4px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ga-book-confirm-list div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+}
+
+.ga-book-confirm-list dt {
+  color: var(--ga-muted);
+}
+
+.ga-book-confirm-list dd {
+  margin: 0;
+  font-weight: 600;
+  color: var(--ink);
+  text-align: right;
+}
