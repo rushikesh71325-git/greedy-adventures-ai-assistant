@@ -1,0 +1,146 @@
+[
+  {
+    "slug": "palm-tandem-skydive-dubai",
+    "type": "tandem",
+    "name": "Palm Tandem Skydive",
+    "price": 2749,
+    "currency": "AED",
+    "priceDisplay": "AED\u00a02,749",
+    "duration": "4 hours",
+    "inclusions": [
+      {
+        "icon": "map-pin",
+        "text": "Palm Dropzone, Dubai"
+      },
+      {
+        "icon": "camera",
+        "text": "Photos and edited video"
+      }
+    ],
+    "location": "Dubai",
+    "flag": "/flags/4x3/ae.svg",
+    "image": "/images/experiences/palm-tandem-dubai.jpg",
+    "alt": "Arms out in freefall with Palm Jumeirah below",
+    "url": "https://greedyadventures.com/destinations/dubai/palm-tandem-skydive-dubai"
+  },
+  {
+    "slug": "sea-view-tandem-skydive-pattaya",
+    "type": "tandem",
+    "name": "Sea View Tandem Skydive – Pattaya",
+    "price": 9500,
+    "currency": "THB",
+    "priceDisplay": "฿9,500",
+    "duration": "4-5 hours",
+    "inclusions": [
+      {
+        "icon": "mountains",
+        "text": "13,000 ft"
+      },
+      {
+        "icon": "timer",
+        "text": "60s freefall"
+      }
+    ],
+    "location": "Pattaya",
+    "flag": "/flags/4x3/th.svg",
+    "image": "/images/experiences/sea-view-pattaya.jpg",
+    "alt": "",
+    "url": "https://greedyadventures.com/destinations/pattaya/sea-view-tandem-skydive-pattaya"
+  },
+  {
+    "slug": "mount-abu-tandem-skydiving",
+    "type": "tandem",
+    "name": "Tandem Skydive — Mount Abu, Rajasthan",
+    "price": 35400,
+    "currency": "INR",
+    "priceDisplay": "₹35,400",
+    "duration": "3–4 hours",
+    "inclusions": [
+      {
+        "icon": "map-pin",
+        "text": "Mount Abu / Abu Road"
+      },
+      {
+        "icon": "airplane",
+        "text": "About 10,000 ft"
+      }
+    ],
+    "location": "Mount Abu",
+    "flag": "/flags/4x3/in.svg",
+    "image": "/images/experiences/mount-abu-tandem.jpg",
+    "alt": "Tandem freefall above Mount Abu",
+    "url": "https://greedyadventures.com/destinations/mount-abu/mount-abu-tandem-skydiving"
+  },
+  {
+    "slug": "tandem-skydive-pokhara-nepal",
+    "type": "tandem",
+    "name": "Tandem Skydive — Pokhara, Nepal",
+    "price": 750,
+    "currency": "USD",
+    "priceDisplay": "$750",
+    "duration": "3 hours",
+    "inclusions": [
+      {
+        "icon": "mountains",
+        "text": "Annapurna and Phewa Lake"
+      },
+      {
+        "icon": "airplane",
+        "text": "13,000 ft, as advertised"
+      }
+    ],
+    "location": "Nepal",
+    "flag": "/flags/4x3/np.svg",
+    "image": "/images/experiences/pokhara-nepal-tandem.jpg",
+    "alt": "Tandem pair in freefall with snow-covered mountains behind them",
+    "url": "https://greedyadventures.com/destinations/nepal/tandem-skydive-pokhara-nepal"
+  },
+  {
+    "slug": "a-license-course-pattaya",
+    "type": "course",
+    "name": "A License Course",
+    "price": 155800,
+    "currency": "THB",
+    "priceDisplay": "฿155,800",
+    "duration": "16 days",
+    "inclusions": [
+      {
+        "icon": "parachute",
+        "text": "25 Jumps"
+      },
+      {
+        "icon": "graduation-cap",
+        "text": "USPA A License"
+      }
+    ],
+    "location": "Pattaya",
+    "flag": "/flags/4x3/th.svg",
+    "image": "/images/experiences/a-license-pattaya.jpg",
+    "alt": "A solo student skydiver in freefall above the Pattaya coastline",
+    "url": "https://greedyadventures.com/destinations/pattaya/a-license-course-pattaya"
+  },
+  {
+    "slug": "aff-course-pattaya",
+    "type": "course",
+    "name": "AFF Course",
+    "price": 85800,
+    "currency": "THB",
+    "priceDisplay": "฿85,800",
+    "duration": "8 days",
+    "inclusions": [
+      {
+        "icon": "parachute",
+        "text": "7 Jumps"
+      },
+      {
+        "icon": "backpack",
+        "text": "Equipment Included"
+      }
+    ],
+    "location": "Pattaya",
+    "flag": "/flags/4x3/th.svg",
+    "image": "/images/experiences/aff-course-pattaya.jpg",
+    "alt": "A student skydiver in freefall with two instructors above the Pattaya coastline",
+    "url": "https://greedyadventures.com/destinations/pattaya/aff-course-pattaya"
+  }
+]
