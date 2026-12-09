@@ -3,6 +3,12 @@
 import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport } from "ai";
 import { type FormEvent, useEffect, useMemo, useRef, useState } from "react";
+import type { ChatMediaItem, PackageItem } from "@/lib/packages";
+import {
+  ChatMediaCard,
+  ChatPackagesCard,
+  ComparePackagesCard,
+} from "./ChatCards";
 import { useChatDrawer } from "./ChatProvider";
 
 function CallbackCard({ initialNote }: { initialNote?: string }) {
@@ -252,6 +258,39 @@ export function ChatWidget() {
                     {part.text}
                   </div>
                 );
+              }
+              if (part.type === "tool-showPackages") {
+                if (part.state !== "output-available") return null;
+                const output = part.output as {
+                  packages?: PackageItem[];
+                  error?: string;
+                };
+                if (output?.error || !output?.packages?.length) return null;
+                return (
+                  <ChatPackagesCard key={index} packages={output.packages} />
+                );
+              }
+              if (part.type === "tool-comparePackages") {
+                if (part.state !== "output-available") return null;
+                const output = part.output as {
+                  packages?: PackageItem[];
+                  error?: string;
+                };
+                if (output?.error || !output?.packages || output.packages.length < 2) {
+                  return null;
+                }
+                return (
+                  <ComparePackagesCard key={index} packages={output.packages} />
+                );
+              }
+              if (part.type === "tool-showMedia") {
+                if (part.state !== "output-available") return null;
+                const output = part.output as {
+                  media?: ChatMediaItem;
+                  error?: string;
+                };
+                if (output?.error || !output?.media) return null;
+                return <ChatMediaCard key={index} media={output.media} />;
               }
               if (part.type === "tool-requestCallback") {
                 const toolInput = (part.input ?? {}) as { reason?: string };

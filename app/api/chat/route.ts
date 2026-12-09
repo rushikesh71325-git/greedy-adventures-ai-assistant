@@ -8,6 +8,7 @@ import {
 } from "ai";
 import { z } from "zod";
 import { getSystemPrompt } from "@/lib/knowledge";
+import { getMediaById, getPackagesByIds } from "@/lib/packages";
 
 export const maxDuration = 30;
 
@@ -86,8 +87,65 @@ export async function POST(request: Request) {
       system: getSystemPrompt(),
       messages: modelMessages,
       abortSignal: request.signal,
-      stopWhen: stepCountIs(2),
+      stopWhen: stepCountIs(3),
       tools: {
+        showPackages: tool({
+          description:
+            "Render package cards for one or more valid package IDs from packages.json.",
+          inputSchema: z.object({
+            ids: z
+              .array(z.string().min(1))
+              .min(1)
+              .max(6)
+              .describe("Array of valid package slugs from packages.json"),
+          }),
+          execute: async ({ ids }) => {
+            const { packages, unknownIds } = getPackagesByIds(ids);
+            if (unknownIds.length > 0 || packages.length === 0) {
+              return {
+                error: `Unknown package id(s): ${unknownIds.join(", ") || "none"}`,
+              };
+            }
+            return { packages };
+          },
+        }),
+        comparePackages: tool({
+          description:
+            "Render a side-by-side comparison card for 2 or 3 valid package IDs from packages.json.",
+          inputSchema: z.object({
+            ids: z
+              .array(z.string().min(1))
+              .min(2)
+              .max(3)
+              .describe("2 or 3 valid package slugs from packages.json"),
+          }),
+          execute: async ({ ids }) => {
+            const { packages, unknownIds } = getPackagesByIds(ids);
+            if (unknownIds.length > 0 || packages.length < 2) {
+              return {
+                error: `Unknown or insufficient package id(s): ${unknownIds.join(", ") || "need at least 2"}`,
+              };
+            }
+            return { packages };
+          },
+        }),
+        showMedia: tool({
+          description:
+            "Show a verified photo or video reel from public/ by its valid reel ID or package ID.",
+          inputSchema: z.object({
+            id: z
+              .string()
+              .min(1)
+              .describe("Valid reel ID from reels.json or package slug from packages.json"),
+          }),
+          execute: async ({ id }) => {
+            const media = getMediaById(id);
+            if (!media) {
+              return { error: `Unknown media id: ${id}` };
+            }
+            return { media };
+          },
+        }),
         requestCallback: tool({
           description:
             "Show a callback request card in the chat so the user can leave their name and phone number for a real person to call them back.",

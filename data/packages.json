@@ -35,7 +35,9 @@
     "image": "/images/experiences/palm-tandem-dubai.jpg",
     "alt": "Arms out in freefall with Palm Jumeirah below",
     "url": "https://greedyadventures.com/destinations/dubai/palm-tandem-skydive-dubai",
-    "sourceUrl": "https://greedyadventures.com/destinations/dubai/palm-tandem-skydive-dubai"
+    "sourceUrl": "https://greedyadventures.com/destinations/dubai/palm-tandem-skydive-dubai",
+    "destinationCardPrice": "AED 2,199",
+    "destinationCardSourceUrl": "https://greedyadventures.com/"
   },
   {
     "slug": "sea-view-tandem-skydive-pattaya",
@@ -122,7 +124,9 @@
     "image": "/images/experiences/mount-abu-tandem.jpg",
     "alt": "Tandem freefall above Mount Abu",
     "url": "https://greedyadventures.com/destinations/mount-abu/mount-abu-tandem-skydiving",
-    "sourceUrl": "https://greedyadventures.com/destinations/mount-abu/mount-abu-tandem-skydiving"
+    "sourceUrl": "https://greedyadventures.com/destinations/mount-abu/mount-abu-tandem-skydiving",
+    "destinationCardPrice": "₹29,999",
+    "destinationCardSourceUrl": "https://greedyadventures.com/"
   },
   {
     "slug": "tandem-skydive-pokhara-nepal",
@@ -170,7 +174,10 @@
     "image": "/images/experiences/pokhara-nepal-tandem.jpg",
     "alt": "Tandem pair in freefall with snow-covered mountains behind them",
     "url": "https://greedyadventures.com/destinations/nepal/tandem-skydive-pokhara-nepal",
-    "sourceUrl": "https://greedyadventures.com/destinations/nepal/tandem-skydive-pokhara-nepal"
+    "sourceUrl": "https://greedyadventures.com/destinations/nepal/tandem-skydive-pokhara-nepal",
+    "destinationCardPrice": "US$400",
+    "destinationCardAltitude": "10,000 ft",
+    "destinationCardSourceUrl": "https://greedyadventures.com/"
   },
   {
     "slug": "a-license-course-pattaya",

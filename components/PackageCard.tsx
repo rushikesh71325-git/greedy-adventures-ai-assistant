@@ -1,38 +1,32 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
+import type { PackageItem } from "@/lib/packages";
 import { ExternalLink } from "./ExternalLink";
 
-export interface PackageInclusion {
-  icon: string;
-  text: string;
-}
+export type { PackageInclusion, PackageItem } from "@/lib/packages";
 
-export interface PackageItem {
-  slug: string;
-  type: "tandem" | "course";
-  name: string;
-  price: number;
-  currency: string;
-  priceDisplay: string;
-  duration: string;
-  inclusions: PackageInclusion[];
-  location: string;
-  flag: string;
-  image: string;
-  alt: string;
-  url: string;
-}
+export function PackageCard({
+  item,
+  inChat = false,
+}: {
+  item: PackageItem;
+  inChat?: boolean;
+}) {
+  const imageAlt = item.alt || `${item.name} in ${item.location}`;
 
-export function PackageCard({ item }: { item: PackageItem }) {
-  return (
-    <ExternalLink href={item.url} className="course">
+  const body = (
+    <>
       <div className="course-img">
         <Image
           src={item.image}
-          alt={item.alt}
+          alt={imageAlt}
           width={520}
           height={650}
-          sizes="(max-width: 760px) 62vw, (max-width: 960px) 33vw, 240px"
+          sizes={
+            inChat
+              ? "(max-width: 600px) 85vw, 340px"
+              : "(max-width: 760px) 62vw, (max-width: 960px) 33vw, 240px"
+          }
         />
         <span className="course-tag">{item.duration}</span>
       </div>
@@ -54,6 +48,25 @@ export function PackageCard({ item }: { item: PackageItem }) {
             </span>
           ))}
         </div>
+
+        {inChat && item.included && item.included.length > 0 && (
+          <ul className="ga-card-included">
+            {item.included.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ul>
+        )}
+
+        {inChat && item.destinationCardPrice && (
+          <p className="ga-card-conflict">
+            Homepage card lists {item.destinationCardPrice}
+            {item.destinationCardAltitude
+              ? ` (${item.destinationCardAltitude})`
+              : ""}
+            ; package page lists {item.priceDisplay}.
+          </p>
+        )}
+
         <div className="course-foot">
           <p className="course-price">
             From <strong>{item.priceDisplay}</strong>
@@ -69,7 +82,23 @@ export function PackageCard({ item }: { item: PackageItem }) {
             <span className="fit">{item.location}</span>
           </span>
         </div>
+
+        {inChat && (
+          <ExternalLink href={item.url} className="ga-card-link">
+            View on original site
+          </ExternalLink>
+        )}
       </div>
+    </>
+  );
+
+  if (inChat) {
+    return <div className="course ga-chat-pkg">{body}</div>;
+  }
+
+  return (
+    <ExternalLink href={item.url} className="course">
+      {body}
     </ExternalLink>
   );
 }
