@@ -5,7 +5,8 @@ import { ALL_PACKAGES, ALL_REELS } from "./packages";
 let cachedSystemPrompt: string | null = null;
 
 export function getSystemPrompt(): string {
-  if (cachedSystemPrompt) {
+  const isProd = process.env.NODE_ENV === "production";
+  if (isProd && cachedSystemPrompt) {
     return cachedSystemPrompt;
   }
 
@@ -23,7 +24,12 @@ export function getSystemPrompt(): string {
   const knowledgeDir = path.join(dataDir, "knowledge");
   const knowledgeFiles = fs
     .readdirSync(knowledgeDir)
-    .filter((file) => file.endsWith(".md") && file !== "REPORT.md")
+    .filter(
+      (file) =>
+        file.endsWith(".md") &&
+        file !== "REPORT.md" &&
+        file !== "original-site-booking.md"
+    )
     .sort();
 
   const knowledgeSections = knowledgeFiles.map((file) => {
@@ -31,7 +37,7 @@ export function getSystemPrompt(): string {
     return `<!-- ${file} -->\n${content}`;
   });
 
-  cachedSystemPrompt = [
+  const assembled = [
     promptText.trim(),
     `## Valid IDs for Tools\n- **Valid Package IDs** (for \`showPackages\`, \`comparePackages\`, and \`showMedia\` photo): ${validPackageIds}\n- **Valid Reel IDs** (for \`showMedia\` video): ${validReelIds}`,
     "## Verified Packages & Courses (data/packages.json)\n```json\n" +
@@ -44,5 +50,9 @@ export function getSystemPrompt(): string {
       knowledgeSections.join("\n\n---\n\n"),
   ].join("\n\n");
 
-  return cachedSystemPrompt;
+  if (isProd) {
+    cachedSystemPrompt = assembled;
+  }
+
+  return assembled;
 }

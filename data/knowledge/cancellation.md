@@ -17,7 +17,7 @@ Last updated: November 2026
 - Multi-day trips and camps have fixed departure dates, with flights and accommodation booked against them, so the terms are stricter. They are shown on each trip's page and they are the terms that apply.
 
 ## How to cancel
-- Use "Ask a question" on the Booking in My bookings, or "Contact us".
+- To ask about cancelling, use the Request a call back form in this chat and our team will follow up.
 - A cancellation is effective when we acknowledge it, not when it is sent.
 
 ## No-shows

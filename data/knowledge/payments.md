@@ -4,10 +4,6 @@ Source: https://greedyadventures.com/terms
 
 Last updated: November 2026
 
-## Making a Booking
-- When you book on this website you send a Booking request for a date, a start time and the people coming. It is confirmed once we confirm it with the Operator, and you can see its status in My bookings.
-- You need an Account to book, created with your email address or with Google.
-
 ## Payment
 - Nothing is charged on this website and no card details are ever entered or stored here. (`https://greedyadventures.com/terms`, `https://greedyadventures.com/privacy`)
 - You pay as shown on your Booking, usually to the Operator directly on the day.

@@ -23,5 +23,5 @@ Source: https://greedyadventures.com/terms
 ## Package-specific weather notes
 - **Dubai** (`https://greedyadventures.com/destinations/dubai/palm-tandem-skydive-dubai`): Visibility, rain or wind can delay or stop operations; keep your itinerary flexible. Weather can extend the 4-hour visit.
 - **Mount Abu** (`https://greedyadventures.com/destinations/mount-abu/mount-abu-tandem-skydiving`): The tandem page offers weather rescheduling without an additional jump charge.
-- **Pokhara, Nepal** (`https://greedyadventures.com/destinations/nepal/tandem-skydive-pokhara-nepal`): The chief instructor decides whether conditions permit jumping and the operator sends updates by WhatsApp. Note: "Not included: Any later reschedule fee, subject to confirmed terms".
+- **Pokhara, Nepal** (`https://greedyadventures.com/destinations/nepal/tandem-skydive-pokhara-nepal`): The chief instructor decides whether conditions permit jumping and weather updates are sent to you. Note: "Not included: Any later reschedule fee, subject to confirmed terms".
 - **Pattaya A License (16 days) & AFF (8 days)** (`https://greedyadventures.com/destinations/pattaya/a-license-course-pattaya`, `https://greedyadventures.com/destinations/pattaya/aff-course-pattaya`): Allow extra time for weather delays.

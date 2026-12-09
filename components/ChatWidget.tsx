@@ -2,7 +2,14 @@
 
 import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport } from "ai";
-import { type FormEvent, useEffect, useMemo, useRef, useState } from "react";
+import {
+  type FormEvent,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import type { ChatMediaItem, PackageItem } from "@/lib/packages";
 import {
   BookingCard,
@@ -150,7 +157,13 @@ function getFriendlyErrorMessage(error: Error | undefined): string | null {
 
 export function ChatWidget() {
   const { isOpen, closeChat } = useChatDrawer();
-  const [sessionId] = useState(() => crypto.randomUUID());
+  const sessionIdRef = useRef<string | null>(null);
+  const getSessionId = useCallback(() => {
+    if (!sessionIdRef.current) {
+      sessionIdRef.current = crypto.randomUUID();
+    }
+    return sessionIdRef.current;
+  }, []);
   const [input, setInput] = useState("");
   const [showManualCallback, setShowManualCallback] = useState(false);
   const listRef = useRef<HTMLDivElement>(null);
@@ -305,7 +318,7 @@ export function ChatWidget() {
                   <BookingCard
                     key={index}
                     pkg={output.package}
-                    sessionId={sessionId}
+                    getSessionId={getSessionId}
                   />
                 );
               }

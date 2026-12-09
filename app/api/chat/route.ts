@@ -1,12 +1,16 @@
 import { google } from "@ai-sdk/google";
 import {
   convertToModelMessages,
+  createUIMessageStream,
+  createUIMessageStreamResponse,
+  hasToolCall,
   stepCountIs,
   streamText,
   tool,
   type UIMessage,
 } from "ai";
 import { z } from "zod";
+import { matchFixedReply } from "@/lib/fixed-replies";
 import { getSystemPrompt } from "@/lib/knowledge";
 import { getMediaById, getPackagesByIds } from "@/lib/packages";
 
@@ -15,6 +19,18 @@ export const maxDuration = 30;
 const MAX_MESSAGES = 20;
 const MAX_MESSAGE_CHARS = 2000;
 const MAX_TOTAL_CHARS = 12000;
+
+function createFixedTextResponse(text: string): Response {
+  const partId = "fixed-text";
+  const stream = createUIMessageStream({
+    execute: ({ writer }) => {
+      writer.write({ type: "text-start", id: partId });
+      writer.write({ type: "text-delta", id: partId, delta: text });
+      writer.write({ type: "text-end", id: partId });
+    },
+  });
+  return createUIMessageStreamResponse({ stream });
+}
 
 function getMessageTextLength(message: UIMessage): number {
   if (!Array.isArray(message.parts)) return 0;
@@ -80,6 +96,11 @@ export async function POST(request: Request) {
       );
     }
 
+    const fixedReply = matchFixedReply(body.messages);
+    if (fixedReply) {
+      return createFixedTextResponse(fixedReply);
+    }
+
     const modelMessages = await convertToModelMessages(body.messages);
 
     const result = streamText({
@@ -87,7 +108,7 @@ export async function POST(request: Request) {
       system: getSystemPrompt(),
       messages: modelMessages,
       abortSignal: request.signal,
-      stopWhen: stepCountIs(3),
+      stopWhen: [stepCountIs(3), hasToolCall("proposeBooking")],
       tools: {
         showPackages: tool({
           description:

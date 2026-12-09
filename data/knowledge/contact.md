@@ -6,8 +6,8 @@ Last updated: November 2026
 
 ## How to Contact Greedy Adventures
 - **Contact us / Request a call back**: Available on pages of `https://greedyadventures.com`. Collects your name, phone number, email address, the Activity you are interested in, and your question. ("Leave your number and a real person calls you back." / "A real person reads it.")
-- **My bookings ("Ask a question")**: Used to ask questions, submit complaints, or request cancellations on an existing Booking. (`https://greedyadventures.com/cancellations`, `https://greedyadventures.com/terms`)
-- **WhatsApp**: Dates are "Confirmed on WhatsApp" (`https://greedyadventures.com/`). For Pokhara, Nepal, the operator sends weather updates by WhatsApp (`https://greedyadventures.com/destinations/nepal/tandem-skydive-pokhara-nepal`). No WhatsApp number or `wa.me` link is published on the website.
+- **Request a call back**: To ask questions, submit complaints, or request cancellations on an existing Booking, use the Request a call back form in this chat. (`https://greedyadventures.com/cancellations`, `https://greedyadventures.com/terms`)
+- **Date confirmation**: Our team will confirm the date (`https://greedyadventures.com/`). No phone number, email address, or direct messaging link is published on the website.
 - **No public email, phone number, or physical address** is published on any verified page.
 
 ## Privacy & Data Requests

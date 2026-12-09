@@ -43,3 +43,9 @@ Source: Verified across `https://greedyadventures.com` pages
   - `Contact us` / `Request a call back` dialog (on every page): collects name, phone number, email address, Activity, and question so a real person can call back or reply.
   - `Ask a question` on a Booking in `My bookings`: used for booking questions, complaints, and cancellations.
   - `WhatsApp`: referenced on the homepage (`"Confirmed on WhatsApp"`) and Nepal FAQ (operator sends weather updates by WhatsApp), without a published number.
+
+## KNOWLEDGE ADAPTATIONS FOR THIS CHAT
+- **Moved to `original-site-booking.md` (excluded from system prompt)**: `payments.md` `"Making a Booking"` section (website booking request, start time, operator confirmation, `"My bookings"` status, and Account sign-in) was moved out of `payments.md` so the assistant does not describe the original site's booking flow instead of this chat's `proposeBooking` card.
+- **Reworded in `contact.md`**: `"My bookings (\"Ask a question\")"` was reworded to `"Request a call back"` pointing to the Request a call back form in this chat, so the assistant does not direct visitors to a `"My bookings"` page that does not exist in this app.
+- **Reworded in `cancellation.md`**: `"Use \"Ask a question\" on the Booking in My bookings, or \"Contact us\"."` was reworded to `"To ask about cancelling, use the Request a call back form in this chat and our team will follow up."` for the same reason.
+- **Reworded in `contact.md` & `weather-reschedule.md`**: Removed `"Confirmed on WhatsApp"` and `"sends updates by WhatsApp"` from prompt-visible text (`"Our team will confirm the date"` / `"weather updates are sent to you"`) because no specific confirmation channel is promised in this chat.

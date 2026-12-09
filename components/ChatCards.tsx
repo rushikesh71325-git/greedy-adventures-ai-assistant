@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { type FormEvent, useRef, useState } from "react";
+import { type FormEvent, useEffect, useRef, useState } from "react";
 import type { ChatMediaItem, PackageItem } from "@/lib/packages";
 import { getBookingDateRangeUtc } from "@/lib/validation";
 import { ExternalLink } from "./ExternalLink";
@@ -172,14 +172,14 @@ interface BookingConfirmation {
 
 export function BookingCard({
   pkg,
-  sessionId,
+  getSessionId,
 }: {
   pkg: PackageItem;
-  sessionId?: string;
+  getSessionId?: () => string;
 }) {
   const { minDate, maxDate } = getBookingDateRangeUtc();
-  const [idempotencyKey] = useState(() => crypto.randomUUID());
-  const [travelDate, setTravelDate] = useState(minDate);
+  const idempotencyKeyRef = useRef<string | null>(null);
+  const [travelDate, setTravelDate] = useState("");
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [note, setNote] = useState("");
@@ -189,12 +189,23 @@ export function BookingCard({
     null
   );
 
+  useEffect(() => {
+    if (!idempotencyKeyRef.current) {
+      idempotencyKeyRef.current = crypto.randomUUID();
+    }
+  }, []);
+
   async function handleSubmit(event: FormEvent) {
     event.preventDefault();
     if (submitting || confirmation) return;
 
     setSubmitting(true);
     setErrorMsg(null);
+
+    const idempotencyKey =
+      idempotencyKeyRef.current ??
+      (idempotencyKeyRef.current = crypto.randomUUID());
+    const sessionId = getSessionId?.();
 
     try {
       const payload: {
@@ -303,6 +314,10 @@ export function BookingCard({
               : ""}
           </p>
         )}
+        <p className="ga-book-instruction">
+          Pick a date, add your details and press Confirm. Your request is saved
+          only after you confirm.
+        </p>
       </div>
 
       <label className="ga-cb-field">
