@@ -84,8 +84,12 @@ export function PackageCard({
         </div>
 
         {inChat && (
-          <ExternalLink href={item.url} className="ga-card-link">
-            View on original site
+          <ExternalLink
+            href={item.url}
+            className="ga-card-link"
+            aria-label={`View ${item.name} on the Greedy Adventures site`}
+          >
+            View
           </ExternalLink>
         )}
       </div>

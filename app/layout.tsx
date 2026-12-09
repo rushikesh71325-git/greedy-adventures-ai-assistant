@@ -1,8 +1,5 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { ChatFab } from "@/components/ChatFab";
-import { ChatProvider } from "@/components/ChatProvider";
-import { ChatWidget } from "@/components/ChatWidget";
 import "./globals.css";
 
 const inter = localFont({
@@ -22,9 +19,9 @@ const leagueGothic = localFont({
 export const metadata: Metadata = {
   title: "Greedy Adventures — Find your kind of adventure",
   description: "Skydive around the world",
-  // icons: {
-  //   icon: "favicon.ico",
-  // },
+  icons: {
+    icon: "/brand/greedy-adventures.png",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -34,11 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <a className="skip" href="#main">
           Skip to content
         </a>
-        <ChatProvider>
-          {children}
-          <ChatFab />
-          <ChatWidget />
-        </ChatProvider>
+        {children}
       </body>
     </html>
   );

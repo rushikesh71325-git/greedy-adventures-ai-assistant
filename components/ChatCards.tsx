@@ -79,8 +79,12 @@ export function ComparePackagesCard({ packages }: { packages: PackageItem[] }) {
               )}
             </dl>
 
-            <ExternalLink href={pkg.url} className="ga-card-link">
-              View on original site
+            <ExternalLink
+              href={pkg.url}
+              className="ga-card-link"
+              aria-label={`View ${pkg.name} on the Greedy Adventures site`}
+            >
+              View
             </ExternalLink>
           </div>
         ))}
